@@ -97,15 +97,15 @@ Positioned at `absolute top-4 left-6 pointer-events-none z-30 opacity-90 transit
 | `LeftSidebar/Bag` | `#leftSidebarCompact` | Single `BAG` button in Compact Mode. |
 | `RightSidebar/Herd` | Herd stacked squares | Herd button (`Back` / `Front` squares). |
 | `RightSidebar/Trade` | Trade square | Trade button. |
-| `AreaActions` | `#areaActionsBar` (`data-verify-skip` inner) | Bottom-center contextual bar (`cycleAreaMode()`: Pasture, Mystery & Toys, Fishing & Raft, Hide & Seek). |
+| `AreaActions` | `#areaActionsBar` (`data-verify-skip` inner) | Bottom-center contextual bar (`cycleAreaMode()`: Pasture, Cow Town (Build), Fishing, Rafting, Catapult, Hide & Seek, Mystery & Toys). |
 
-### G. Consolidated Drawers & Page 3 Overlays (`data-verify-skip`)
-- `#profileDrawer`: Toggled by `TopLeft/Profile` (`Profile`, `Pets (2/3)`, `Stamps`).
-- `#rankBtn` + `#leaderboardDrawer`: TopRight rank pill (`#3 · 1.2k ▾`) toggling `LeaderboardDrawer`.
-- `#settingsDrawer`: Toggled by `TopRight/Settings` / `TopRight/More` (Audio mutes, Patch Notices, Feedback).
-- `#bulletinEventChip`: Clickable event/zone chip beside `#bulletinBoostCard` (`cycleBulletinEvent()`).
+### G. Consolidated Drawers, Modals & Page 3 Overlays (`data-verify-skip`)
+- `#profileModal`: Centered modal toggled by `TopLeft/Profile` (`Profile`, `Pets (2/3)`, `Stamps & Unlocks`).
+- `#rankBtn` + `#leaderboardDrawer`: Option C square (`#3 RANK`) at top of `RightSidebar`, toggling `#leaderboardDrawer` to the left.
+- `#settingsModal`: Centered modal toggled by `TopRight/Settings` / `TopRight/More` (`General` volume sliders + mute + feedback, `Music` sub-filters + tracklist, `Updates` patch notes).
+- `#eventColumn`: Clickable inside `#bulletinCard` (`cycleBulletinEvent()`: `Clover Bloom`, `Caravan Raid`, `Lucky Skies`, `Moof Voyage`).
 - `#pageOverlays`: Page 3 (`switchPage('overlays')`) driven by `HUD_DATA.overlays` (`quest`, `dialogue`, `rewards`, `onboarding`, `safety`).
-- `HUD_DATA`: Declarative config object in `<script>` for fast iteration on drawers, area modes, bulletin events, and overlays.
+- `HUD_DATA`: Declarative config object in `<script>` for fast iteration on modals, area modes, bulletin events, and overlays.
 
 Bulletin responsive behavior: on mobile (`.aspect-19-5-9`), tablet (`.aspect-4-3`), and narrow resolutions (`.narrow-screen` / `virtualWidth < 1150` / screen width < 900px), `#bulletinDaytime` collapses with `display: none !important`. The pill shrinks to a minimum width floor of $216\text{px}$ (event column min-width $155\text{px}$) with reduced vertical padding ($8\text{px}$), and `#bulletinBoostCard` remains centered underneath.
 

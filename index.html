@@ -80,17 +80,17 @@
         .game-screen.aspect-19-5-9 #bulletinCard,
         .game-screen.aspect-4-3 #bulletinCard,
         .game-screen.narrow-screen #bulletinCard {
-            min-width: 216px;
-            padding-left: 14px;
-            padding-right: 14px;
-            padding-top: 8px;
-            padding-bottom: 8px;
+            min-width: 260px;
+            padding-left: 18px;
+            padding-right: 18px;
+            padding-top: 10px;
+            padding-bottom: 10px;
         }
 
         .game-screen.aspect-19-5-9 #eventColumn,
         .game-screen.aspect-4-3 #eventColumn,
         .game-screen.narrow-screen #eventColumn {
-            min-width: 180px;
+            min-width: 220px;
         }
 
         .game-screen.aspect-19-5-9 #bulletinBoostCard,
@@ -98,6 +98,7 @@
         .game-screen.narrow-screen #bulletinBoostCard {
             margin-left: auto;
             margin-right: auto;
+            max-width: calc(100% - 44px);
         }
 
         @media (max-width: 900px) {
@@ -105,18 +106,19 @@
                 display: none !important;
             }
             #bulletinCard {
-                min-width: 216px !important;
-                padding-left: 14px !important;
-                padding-right: 14px !important;
-                padding-top: 8px !important;
-                padding-bottom: 8px !important;
+                min-width: 260px !important;
+                padding-left: 18px !important;
+                padding-right: 18px !important;
+                padding-top: 10px !important;
+                padding-bottom: 10px !important;
             }
             #eventColumn {
-                min-width: 180px !important;
+                min-width: 220px !important;
             }
             #bulletinBoostCard {
                 margin-left: auto !important;
                 margin-right: auto !important;
+                max-width: calc(100% - 44px) !important;
             }
         }
         /* Catalog Category Tabs Peek-and-Pop Animation */
@@ -182,6 +184,35 @@
 
         .game-screen.aspect-19-5-9 #catalogDock { max-width: calc(100% - 2 * 256px); }
         .game-screen.aspect-19-5-9 #buildTools { flex-wrap: wrap-reverse; max-height: 220px; column-gap: 10px; }
+
+        /* Phone (#rightSidebar): 2-slot sliding stack so Trade never overlaps ActionArc (with or without safezones) */
+        .right-slot {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+        }
+        #rightSidebarTradeToggle { display: none; }
+        .game-screen.aspect-19-5-9 #rightSidebar {
+            top: 104px;
+            gap: 8px;
+        }
+        .game-screen.aspect-19-5-9 #rightSidebarTradeToggle {
+            display: flex;
+        }
+        .game-screen.aspect-19-5-9 #rightSidebar[data-mobile-trade="closed"] [data-rbx="RightSidebar/Trade"] {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+        }
+        .game-screen.aspect-19-5-9 #rightSidebar[data-mobile-trade="open"] #rankBtn {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+        .game-screen.aspect-19-5-9 #rightSidebar[data-mobile-trade="open"] [data-rbx="RightSidebar/Herd"] {
+            transform: translateY(-80px);
+        }
+        .game-screen.aspect-19-5-9 #rightSidebar[data-mobile-trade="open"] [data-rbx="RightSidebar/Trade"] {
+            transform: translateY(-112px);
+        }
 
         /* Reduced motion (Roblox Settings → Motion parity, defaulted from the OS setting): no spring overshoot,
            no hover/press scaling, no pulsing; state changes become short linear fades. */
@@ -444,7 +475,7 @@
             <!-- 1. TOP-LEFT: Vitals & Quests (Safe below Unibar) -->
             <div data-rbx="TopLeft" id="topLeftVitals" class="absolute top-8 left-8 flex items-start gap-3 pointer-events-auto shrink-0 z-20 hud-spring">
                 <!-- Cow Profile -->
-                <div data-rbx="TopLeft/Profile" onclick="toggleDrawer('profileDrawer')" class="relative w-[88px] h-[88px] rounded-[26px] border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-md ui-element hover:scale-105 transition-transform cursor-pointer shrink-0" title="Profile, Pets &amp; Stamps">
+                <div data-rbx="TopLeft/Profile" onclick="toggleDrawer('profileModal')" class="relative w-[88px] h-[88px] rounded-[26px] border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-md ui-element hover:scale-105 transition-transform cursor-pointer shrink-0" title="Profile, Pets &amp; Stamps">
                     <span class="text-gray-500 font-black text-base tracking-widest">COW</span>
                     
                     <div data-rbx="TopLeft/Profile/HerdBadge" id="profileHerdBadge" class="hidden absolute -top-3 -right-3 px-3 py-1 bg-gray-600 text-white rounded-full border-[4px] border-white shadow-sm">
@@ -477,13 +508,7 @@
             </div>
 
             <!-- 3. TOP-RIGHT: Economy & Settings / Menu (Elevated to top-4) -->
-            <div data-rbx="TopRight" id="topRightHud" class="absolute top-4 right-8 flex items-start gap-3 pointer-events-auto shrink-0 z-20 hud-spring">
-                <!-- Option A: Rank Pill beside Calories -->
-                <button id="rankBtn" data-verify-skip onclick="toggleDrawer('leaderboardDrawer')" class="h-14 px-4 rounded-[1.5rem] border-[6px] border-gray-400 bg-white flex items-center gap-2 shadow-sm ui-element hover:scale-105 active:scale-95 transition-transform cursor-pointer" title="Rank &amp; Leaderboard">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gray-500"></span>
-                    <span class="text-gray-600 font-black tracking-wider text-xs uppercase">#3 · 1.2k ▾</span>
-                </button>
-
+            <div data-rbx="TopRight" id="topRightHud" class="absolute top-4 right-8 flex items-start gap-4 pointer-events-auto shrink-0 z-20 hud-spring">
                 <div data-rbx="TopRight/Economy" class="flex flex-col items-center">
                     <div data-rbx="TopRight/Economy/Calories" class="h-14 px-5 rounded-[1.5rem] border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm relative z-10 ui-element hover:scale-105 transition-transform cursor-pointer">
                         <span class="text-gray-500 font-black tracking-widest text-xs uppercase">Calories: 1,500</span>
@@ -495,14 +520,14 @@
 
                 <!-- Standard Mode: Persistent Cowbell Settings -->
                 <div id="topRightStandard" class="flex items-start gap-3 pt-1">
-                    <div data-rbx="TopRight/Settings" onclick="toggleDrawer('settingsDrawer')" class="w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer relative" title="Settings, Audio &amp; Notices">
+                    <div data-rbx="TopRight/Settings" onclick="toggleDrawer('settingsModal')" class="w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer relative" title="Settings, Audio &amp; Updates">
                         <span class="text-gray-500 font-black text-[9px] tracking-widest uppercase mt-2">SET</span>
                         <div class="absolute -top-2 w-4 h-3 border-[4px] border-gray-400 rounded-t-full bg-transparent"></div>
                     </div>
                 </div>
 
                 <!-- Compact Mode: Persistent Cowbell Menu -->
-                <div data-rbx="TopRight/More" id="topRightCompact" onclick="toggleDrawer('settingsDrawer')" class="hidden w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer pt-1 relative" title="Menu (Settings, Herd, Trade)">
+                <div data-rbx="TopRight/More" id="topRightCompact" onclick="toggleDrawer('settingsModal')" class="hidden w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer pt-1 relative" title="Menu (Settings, Herd, Trade)">
                     <span class="text-gray-500 font-black text-[9px] tracking-widest uppercase mt-2">MENU</span>
                     <div class="absolute -top-2 w-4 h-3 border-[4px] border-gray-400 rounded-t-full bg-transparent"></div>
                 </div>
@@ -525,28 +550,23 @@
                             </div>
                         </div>
 
-                        <div id="eventColumn" class="flex flex-col gap-1 min-w-[155px]">
+                        <div id="eventColumn" onclick="cycleBulletinEvent()" class="flex flex-col gap-1 min-w-[155px] cursor-pointer" title="Click to cycle World Events">
                             <div class="flex items-center justify-between gap-2 px-1">
                                 <span class="text-[9px] font-black text-gray-400 tracking-widest uppercase">World Event</span>
-                                <span class="text-[10px] font-black text-gray-500 tracking-wider">4m 12s</span>
+                                <span id="bulletinEventTimer" class="text-[10px] font-black text-gray-500 tracking-wider">4m 12s</span>
                             </div>
                             <div class="w-full h-6 rounded-full border-4 border-gray-300 bg-gray-100 p-0.5 relative overflow-hidden flex items-center">
                                 <div class="h-full w-[55%] bg-gray-300 rounded-full"></div>
-                                <span class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-gray-600 tracking-wider uppercase">
+                                <span id="bulletinEventLabel" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-gray-600 tracking-wider uppercase">
                                     Clover Bloom
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-center gap-2 -mt-1.5 self-center">
-                        <div data-rbx="Bulletin/Full/Boost" id="bulletinBoostCard" class="px-4 py-1 rounded-b-2xl rounded-t-lg border-4 border-gray-500 bg-gray-100 shadow-md flex items-center justify-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-gray-500"></span>
-                            <span class="text-[10px] font-black text-gray-600 tracking-widest uppercase">2x Calories • 01:30</span>
-                        </div>
-                        <button id="bulletinEventChip" data-verify-skip onclick="cycleBulletinEvent()" class="px-3.5 py-1 rounded-b-2xl rounded-t-lg border-4 border-gray-400 bg-white shadow-md flex items-center justify-center gap-1.5 hover:bg-gray-50 active:scale-95 cursor-pointer transition-transform" title="Cycle Active World Event / Area Banner">
-                            <span id="bulletinEventLabel" class="text-[10px] font-black text-gray-600 tracking-wider uppercase">Caravan • 03:10 ↻</span>
-                        </button>
+                    <div data-rbx="Bulletin/Full/Boost" id="bulletinBoostCard" class="-mt-1.5 px-4 py-1 rounded-b-2xl rounded-t-lg border-4 border-gray-500 bg-gray-100 shadow-md flex items-center justify-center gap-2 self-center">
+                        <span class="w-2 h-2 rounded-full bg-gray-500"></span>
+                        <span class="text-[10px] font-black text-gray-600 tracking-widest uppercase">2x Calories • 01:30</span>
                     </div>
                 </div>
 
@@ -580,17 +600,28 @@
                 </div>
             </div>
 
-            <div data-rbx="RightSidebar" id="rightSidebar" class="absolute right-8 top-32 flex flex-col items-end gap-4 pointer-events-auto z-10 hud-spring">
+            <div data-rbx="RightSidebar" id="rightSidebar" data-mobile-trade="closed" class="absolute right-8 top-32 flex flex-col items-end gap-4 pointer-events-auto z-10 hud-spring">
+                <!-- Option C: Rank Square above Herd & Trade -->
+                <button id="rankBtn" data-verify-skip onclick="toggleDrawer('leaderboardDrawer')" class="right-slot ps-square w-16 h-16 rounded-2xl border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer" title="Rank &amp; Leaderboard">
+                    <span class="text-gray-600 font-black text-xs tracking-wider uppercase">#3</span>
+                    <span class="text-gray-400 font-black text-[8px] tracking-widest uppercase">RANK</span>
+                </button>
+
                 <!-- Herd Button -->
-                <div data-rbx="RightSidebar/Herd" class="ps-square relative w-16 h-16 ui-element hover:scale-110 cursor-pointer" title="Herd">
+                <div data-rbx="RightSidebar/Herd" class="right-slot ps-square relative w-16 h-16 ui-element hover:scale-110 cursor-pointer" title="Herd">
                     <div data-rbx="RightSidebar/Herd/Back" class="ps-herd-sq absolute top-0 right-0 w-12 h-12 rounded-[0.8rem] border-[6px] border-gray-400 bg-gray-200"></div>
                     <div data-rbx="RightSidebar/Herd/Front" class="ps-herd-sq absolute bottom-0 left-0 w-12 h-12 rounded-[0.8rem] border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm">
                         <span class="text-gray-500 font-black text-[9px] tracking-widest uppercase">Herd</span>
                     </div>
                 </div>
 
+                <!-- Phone Trade Reveal Arrow (under Herd; slides Rank out & Herd/Trade up) -->
+                <button id="rightSidebarTradeToggle" data-verify-skip onclick="toggleRightSidebarTrade()" class="right-slot w-16 h-6 rounded-xl border-[4px] border-gray-400 bg-white items-center justify-center shadow-sm ui-element hover:bg-gray-50 active:scale-95 cursor-pointer" title="Toggle Trade / Rank">
+                    <span id="rightSidebarTradeArrow" class="text-gray-600 font-black text-[10px] leading-none">▾</span>
+                </button>
+
                 <!-- Trade Button -->
-                <div data-rbx="RightSidebar/Trade" class="ps-square w-16 h-16 rounded-2xl border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer" title="Trade">
+                <div data-rbx="RightSidebar/Trade" class="right-slot ps-square w-16 h-16 rounded-2xl border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer" title="Trade">
                     <span class="text-gray-500 font-black text-[10px] tracking-wider uppercase">Trade</span>
                 </div>
             </div>
@@ -605,10 +636,10 @@
                 </div>
             </div>
 
-            <!-- ================= HUD DRAWERS (Consolidated Parity) ================= -->
-            <div id="profileDrawer" data-verify-skip class="hidden absolute top-36 left-8 w-80 rounded-[2rem] border-[6px] border-gray-500 bg-white p-4 shadow-xl pointer-events-auto z-30 flex flex-col gap-3"></div>
-            <div id="leaderboardDrawer" data-verify-skip class="hidden absolute top-20 right-8 w-72 rounded-[2rem] border-[6px] border-gray-500 bg-white p-4 shadow-xl pointer-events-auto z-30 flex flex-col gap-2.5"></div>
-            <div id="settingsDrawer" data-verify-skip class="hidden absolute top-20 right-8 w-80 rounded-[2rem] border-[6px] border-gray-500 bg-white p-4 shadow-xl pointer-events-auto z-30 flex flex-col gap-3"></div>
+            <!-- ================= HUD DRAWERS & MODALS (Consolidated Parity) ================= -->
+            <div id="leaderboardDrawer" data-verify-skip class="hidden absolute top-32 right-28 w-72 rounded-[2rem] border-[6px] border-gray-500 bg-white p-4 shadow-xl pointer-events-auto z-30 flex flex-col gap-2.5"></div>
+            <div id="profileModal" data-verify-skip class="hidden absolute inset-0 bg-black/30 backdrop-blur-[2px] flex items-center justify-center pointer-events-auto z-40 p-6"></div>
+            <div id="settingsModal" data-verify-skip class="hidden absolute inset-0 bg-black/30 backdrop-blur-[2px] flex items-center justify-center pointer-events-auto z-40 p-6"></div>
 
             </div> <!-- /pagePasture -->
 
@@ -777,12 +808,14 @@
                 <!-- Safe zone background ring -->
                 <div class="absolute inset-0 rounded-[3.5rem] border-[4px] border-dashed border-gray-400/30 bg-gray-300/10 pointer-events-none -z-10"></div>
                 
-                <!-- Anchor: Centered Jump Button -->
-                <div id="btnMobileJump" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-md ui-element hover:scale-105 active:scale-95 cursor-pointer transition-transform" title="Jump">
-                    <svg class="w-8 h-8 stroke-gray-500 stroke-[3.5] fill-none" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/>
-                    </svg>
-                    <span class="text-gray-500 font-black text-[8px] tracking-wider uppercase -mt-0.5">JUMP</span>
+                <!-- Anchor: Centered Jump / Bunny Hop Button (mirrors left thumbstick double-ring layout) -->
+                <div id="btnMobileJump" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border-[5px] border-gray-400 bg-white/80 flex flex-col items-center justify-center shadow-inner ui-element hover:scale-105 active:scale-95 cursor-pointer transition-transform" title="Jump / Bunny Hop">
+                    <div class="w-11 h-11 rounded-full bg-gray-200 border-[3px] border-gray-400 flex flex-col items-center justify-center">
+                        <svg class="w-5 h-5 stroke-gray-600 stroke-[3] fill-none" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/>
+                        </svg>
+                        <span class="text-gray-600 font-black text-[7px] tracking-wider uppercase -mt-0.5">JUMP</span>
+                    </div>
                 </div>
 
                 <!-- Radial arc (Roblox ActionCluster parity): R = 92 from Jump, evenly spread 60°→200° counter-clockwise from east. 56px satellites, ≥ 16.9px apart. -->
@@ -860,29 +893,75 @@
                 { rank: 4, name: 'Clover', score: '980', you: false },
             ],
             profileTabs: {
-                profile: { label: 'Profile', title: 'Cow Identity', items: ['Name: Moo-cha', 'Coat: Classic Holstein', 'Rebirth: Tier 2 (+15% Cal)'] },
+                profile: { label: 'Profile', title: 'Cow Identity', items: ['Name: Moo-cha', 'Coat: Classic Holstein', 'Rebirth: Tier 2 (+15% Cal)', 'Herd: Meadow Makers'] },
                 pets: { label: 'Pets (2/3)', title: 'Equipped Pet Slots', items: ['Slot 1: Barn Chick (+5% Speed)', 'Slot 2: Clover Bee (+10% Graze)', 'Slot 3: [Empty Slot]'] },
-                stamps: { label: 'Stamps', title: 'Daily Stamps & Unlocks', items: ['Day 4 / 7 Stamp Claimed', 'Unlocked: Golden Cowbell', 'Next: Pasture Lantern'] },
+                stamps: { label: 'Stamps & Unlocks', title: 'Daily Stamps & Unlocks', items: ['Day 4 / 7 Stamp Claimed', 'Unlocked: Golden Cowbell', 'Next: Pasture Lantern'] },
             },
             settingsAudio: [
-                { key: 'music', label: 'Music', on: true },
-                { key: 'sounds', label: 'Sounds', on: true },
-                { key: 'ambient', label: 'Ambient', on: false },
+                { key: 'music', label: 'Music', vol: 70, muted: false },
+                { key: 'sounds', label: 'Sounds', vol: 85, muted: false },
+                { key: 'ambient', label: 'Ambient', vol: 50, muted: true },
+            ],
+            musicTracks: [
+                { title: 'If You Dream', cat: 'Main', sub: 'Main soundtrack', on: true },
+                { title: 'Nostalgic Times', cat: 'Main', sub: 'Main soundtrack', on: true },
+                { title: 'Emotional Cinematic Piano', cat: 'Main', sub: 'Main soundtrack', on: true },
+                { title: 'Gentle Rivers', cat: 'Build', sub: 'Building', on: true },
+                { title: 'Spring Meadow (Piano Mix)', cat: 'Build', sub: 'Building', on: true },
+                { title: 'Northern Drift', cat: 'Fjord', sub: 'Fjord', on: false },
+            ],
+            patchNotes: [
+                { ver: 'v1.4', title: 'Clover Bloom & Caravan Raid', body: 'World events cycle in Town Bulletin; Caravan Raid drops bonus Barn Tokens.' },
+                { ver: 'v1.3', title: 'Cow Town Build Zones', body: 'Construction mode now scoped cleanly to Cow Town build areas.' },
+                { ver: 'v1.2', title: 'Fishing & Rafting', body: 'Separate riverside Fishing spots and Fjord Rafting docks.' },
             ],
             bulletinEvents: [
-                { label: 'Caravan • 03:10' },
-                { label: 'Moof Voyage • 01:45' },
-                { label: 'Raft Host • Ready' },
-                { label: 'Pasture Entry • Open' },
-                { label: 'Build Zone • Active' },
+                { label: 'Clover Bloom', timer: '4m 12s' },
+                { label: 'Caravan Raid', timer: '3m 10s' },
+                { label: 'Lucky Skies', timer: '2m 45s' },
+                { label: 'Moof Voyage', timer: '1m 50s' },
             ],
             areaModes: [
                 {
                     name: 'Pasture',
                     actions: [
-                        { label: 'Graze', action: 'flashArea(this)' },
-                        { label: 'Bunny Hop', action: 'flashArea(this)' },
+                        { label: 'Tap to Graze', action: 'flashArea(this)' },
+                        { label: 'Herd Call', action: 'flashArea(this)' },
+                    ],
+                },
+                {
+                    name: 'Cow Town (Build)',
+                    actions: [
                         { label: 'Enter Build', action: "switchPage('building')" },
+                    ],
+                },
+                {
+                    name: 'Fishing',
+                    actions: [
+                        { label: 'Cast Line', action: 'flashArea(this)' },
+                        { label: 'Return Surface', action: 'flashArea(this)' },
+                    ],
+                },
+                {
+                    name: 'Rafting',
+                    actions: [
+                        { label: 'Board Raft', action: 'flashArea(this)' },
+                        { label: 'Paddle', action: 'flashArea(this)' },
+                        { label: 'Leave Raft', action: 'flashArea(this)' },
+                    ],
+                },
+                {
+                    name: 'Catapult',
+                    actions: [
+                        { label: 'Aim Catapult', action: 'flashArea(this)' },
+                        { label: 'Launch', action: 'flashArea(this)' },
+                    ],
+                },
+                {
+                    name: 'Hide & Seek',
+                    actions: [
+                        { label: 'Safe Controls', action: 'flashArea(this)' },
+                        { label: 'Ready', action: 'flashArea(this)' },
                     ],
                 },
                 {
@@ -891,21 +970,6 @@
                         { label: 'Inspect Clue', action: "openOverlayPage('quest')" },
                         { label: 'Use Toy', action: 'flashArea(this)' },
                         { label: 'Yodel', action: 'flashArea(this)' },
-                    ],
-                },
-                {
-                    name: 'Fishing & Raft',
-                    actions: [
-                        { label: 'Cast Line', action: 'flashArea(this)' },
-                        { label: 'Board Raft', action: 'flashArea(this)' },
-                        { label: 'Return Surface', action: 'flashArea(this)' },
-                    ],
-                },
-                {
-                    name: 'Hide & Seek',
-                    actions: [
-                        { label: 'Safe Controls', action: 'flashArea(this)' },
-                        { label: 'Catapult', action: 'flashArea(this)' },
                     ],
                 },
             ],
@@ -938,7 +1002,7 @@
                     tab: 'Onboarding',
                     badge: 'TutorialLayer + WorldPrompt',
                     title: 'Welcome to the Pasture',
-                    body: 'Walk onto glowing clover patches to Graze, or tap Enter Build inside Construction Zones.',
+                    body: 'Tap to Graze on glowing clover patches, Jump for Bunny Hop, or Enter Build in Cow Town.',
                     meta: ['Step 2 of 4', 'World Prompt Active'],
                     actions: ['Got It', 'Skip Tutorial'],
                 },
@@ -956,6 +1020,9 @@
         let activePage = 'pasture';
         let openDrawerId = null;
         let activeProfileTab = 'profile';
+        let activeSettingsTab = 'general';
+        let activeMusicFilter = 'All';
+        let playingTrack = null;
         let bulletinEventIdx = 0;
         let areaModeIdx = 0;
         let activeOverlayKey = 'quest';
@@ -983,24 +1050,41 @@
         }
 
         function toggleDrawer(id) {
-            const all = ['profileDrawer', 'leaderboardDrawer', 'settingsDrawer'];
+            const all = ['leaderboardDrawer', 'profileModal', 'settingsModal'];
             openDrawerId = openDrawerId === id ? null : id;
             all.forEach(d => document.getElementById(d).classList.toggle('hidden', d !== openDrawerId));
         }
 
-        function renderProfileDrawer() {
-            const el = document.getElementById('profileDrawer');
+        function toggleRightSidebarTrade() {
+            const bar = document.getElementById('rightSidebar');
+            const open = bar.dataset.mobileTrade === 'open';
+            bar.dataset.mobileTrade = open ? 'closed' : 'open';
+            document.getElementById('rightSidebarTradeArrow').textContent = open ? '▾' : '▴';
+        }
+
+        function renderProfileModal() {
+            const el = document.getElementById('profileModal');
             const tab = HUD_DATA.profileTabs[activeProfileTab];
             const tabsHtml = Object.entries(HUD_DATA.profileTabs).map(([k, t]) =>
-                `<button onclick="activeProfileTab='${k}';renderProfileDrawer()" class="px-2.5 py-1 rounded-xl border-[3px] ${k === activeProfileTab ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-300 bg-gray-100 text-gray-600'} font-black text-[10px] uppercase cursor-pointer">${t.label}</button>`
+                `<button onclick="activeProfileTab='${k}';renderProfileModal()" class="px-3.5 py-1.5 rounded-2xl border-[3px] ${k === activeProfileTab ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-300 bg-gray-100 text-gray-600'} font-black text-[11px] uppercase cursor-pointer">${t.label}</button>`
             ).join('');
             el.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-black text-gray-600 uppercase tracking-wider">${tab.title}</span>
-                    <button onclick="toggleDrawer(null)" class="text-xs font-black text-gray-400 hover:text-gray-600 cursor-pointer">✕</button>
+                <div class="w-full max-w-md rounded-[2.25rem] border-[6px] border-gray-500 bg-white p-6 shadow-2xl flex flex-col gap-4 ui-element">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl border-[4px] border-gray-400 bg-gray-100 flex items-center justify-center font-black text-xs text-gray-600">COW</div>
+                            <div class="flex flex-col">
+                                <span class="text-sm font-black text-gray-700 uppercase tracking-wider">${tab.title}</span>
+                                <span class="text-[10px] font-black text-gray-400 uppercase">Profile &amp; Progression</span>
+                            </div>
+                        </div>
+                        <button onclick="toggleDrawer(null)" class="w-8 h-8 rounded-full border-[3px] border-gray-300 bg-gray-100 text-xs font-black text-gray-500 hover:text-gray-700 cursor-pointer">✕</button>
+                    </div>
+                    <div class="flex flex-wrap gap-2">${tabsHtml}</div>
+                    <div class="flex flex-col gap-2">
+                        ${tab.items.map(i => `<div class="px-4 py-2.5 rounded-2xl border-[3px] border-gray-200 bg-gray-50 text-xs font-black text-gray-600">${i}</div>`).join('')}
+                    </div>
                 </div>
-                <div class="flex gap-1.5">${tabsHtml}</div>
-                <div class="flex flex-col gap-1.5">${tab.items.map(i => `<div class="px-3 py-1.5 rounded-xl border-[3px] border-gray-200 bg-gray-50 text-[11px] font-black text-gray-600">${i}</div>`).join('')}</div>
             `;
         }
 
@@ -1021,30 +1105,94 @@
             `;
         }
 
-        function renderSettingsDrawer() {
-            const el = document.getElementById('settingsDrawer');
-            const audioHtml = HUD_DATA.settingsAudio.map((a, i) => `
-                <button onclick="HUD_DATA.settingsAudio[${i}].on=!HUD_DATA.settingsAudio[${i}].on;renderSettingsDrawer()" class="flex-1 py-1.5 rounded-xl border-[3px] ${a.on ? 'border-gray-500 bg-white text-gray-700' : 'border-gray-300 bg-gray-200 text-gray-400'} font-black text-[10px] uppercase cursor-pointer">
-                    ${a.label}: ${a.on ? 'ON' : 'MUTE'}
-                </button>
-            `).join('');
+        function renderSettingsModal() {
+            const el = document.getElementById('settingsModal');
+            const tabs = [
+                { k: 'general', label: 'General' },
+                { k: 'music', label: 'Music' },
+                { k: 'updates', label: 'Updates' },
+            ];
+            const tabsHtml = tabs.map(t =>
+                `<button onclick="activeSettingsTab='${t.k}';renderSettingsModal()" class="flex-1 py-2 rounded-2xl border-[3px] ${t.k === activeSettingsTab ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-300 bg-gray-100 text-gray-600'} font-black text-xs uppercase tracking-wider cursor-pointer">${t.label}</button>`
+            ).join('');
+
+            let bodyHtml = '';
+            if (activeSettingsTab === 'general') {
+                const slidersHtml = HUD_DATA.settingsAudio.map((a, i) => `
+                    <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border-[3px] border-gray-200 bg-gray-50">
+                        <button onclick="HUD_DATA.settingsAudio[${i}].muted=!HUD_DATA.settingsAudio[${i}].muted;renderSettingsModal()" class="w-20 py-1 rounded-xl border-[3px] ${a.muted ? 'border-gray-300 bg-gray-200 text-gray-400' : 'border-gray-500 bg-white text-gray-700'} font-black text-[10px] uppercase cursor-pointer" title="Click to Mute">
+                            ${a.label} ${a.muted ? '✕' : '🔊'}
+                        </button>
+                        <input type="range" min="0" max="100" value="${a.muted ? 0 : a.vol}" oninput="HUD_DATA.settingsAudio[${i}].vol=Number(this.value);HUD_DATA.settingsAudio[${i}].muted=this.value==='0';document.getElementById('volVal-${a.key}').textContent=this.value+'%'" class="flex-1 accent-gray-600 cursor-pointer">
+                        <span id="volVal-${a.key}" class="w-10 text-right text-[11px] font-black text-gray-600">${a.muted ? 0 : a.vol}%</span>
+                    </div>
+                `).join('');
+                bodyHtml = `
+                    <div class="flex flex-col gap-2">${slidersHtml}</div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button onclick="activeSettingsTab='updates';renderSettingsModal()" class="flex-1 py-2 rounded-2xl border-[3px] border-gray-400 bg-gray-100 text-gray-600 font-black text-[11px] uppercase tracking-wider hover:bg-gray-200 cursor-pointer">View Patch Notes</button>
+                        <button onclick="flashArea(this)" class="flex-1 py-2 rounded-2xl border-[3px] border-gray-500 bg-white text-gray-700 font-black text-[11px] uppercase tracking-wider hover:bg-gray-50 cursor-pointer">Send Feedback</button>
+                    </div>
+                `;
+            } else if (activeSettingsTab === 'music') {
+                const cats = ['All', 'Main', 'Build', 'Fjord'];
+                const filterHtml = cats.map(c =>
+                    `<button onclick="activeMusicFilter='${c}';renderSettingsModal()" class="flex-1 py-1.5 rounded-xl border-[3px] ${c === activeMusicFilter ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-300 bg-gray-100 text-gray-600'} font-black text-[10px] uppercase cursor-pointer">${c}</button>`
+                ).join('');
+                const tracks = HUD_DATA.musicTracks.filter(t => activeMusicFilter === 'All' || t.cat === activeMusicFilter);
+                const tracksHtml = tracks.map(t => {
+                    const idx = HUD_DATA.musicTracks.indexOf(t);
+                    const isPlaying = playingTrack === t.title;
+                    return `
+                        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border-[3px] border-gray-200 bg-gray-50">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-black text-gray-700">${t.title}</span>
+                                <span class="text-[9px] font-bold text-gray-400 uppercase">${t.sub}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="HUD_DATA.musicTracks[${idx}].on=!HUD_DATA.musicTracks[${idx}].on;renderSettingsModal()" class="px-2.5 py-1 rounded-xl border-[3px] ${t.on ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-300 bg-white text-gray-400'} font-black text-[10px] uppercase cursor-pointer">${t.on ? '✓ ON' : 'OFF'}</button>
+                                <button onclick="playingTrack='${isPlaying ? '' : t.title}';renderSettingsModal()" class="px-2.5 py-1 rounded-xl border-[3px] border-gray-400 bg-white text-gray-600 font-black text-[10px] uppercase cursor-pointer">${isPlaying ? '■ Stop' : '▶ Play'}</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                bodyHtml = `
+                    <div class="flex gap-1.5">${filterHtml}</div>
+                    <div class="flex flex-col gap-1.5 max-h-52 overflow-y-auto pr-1">${tracksHtml}</div>
+                `;
+            } else {
+                bodyHtml = `
+                    <div class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1">
+                        ${HUD_DATA.patchNotes.map(n => `
+                            <div class="px-3.5 py-2.5 rounded-2xl border-[3px] border-gray-200 bg-gray-50 flex flex-col gap-0.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-black text-gray-700 uppercase">${n.title}</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-gray-200 text-[9px] font-black text-gray-600">${n.ver}</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-gray-500">${n.body}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
             el.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-black text-gray-600 uppercase tracking-wider">Settings &amp; Notices</span>
-                    <button onclick="toggleDrawer(null)" class="text-xs font-black text-gray-400 hover:text-gray-600 cursor-pointer">✕</button>
+                <div class="w-full max-w-lg rounded-[2.25rem] border-[6px] border-gray-500 bg-white p-6 shadow-2xl flex flex-col gap-4 ui-element">
+                    <div class="flex items-center justify-between">
+                        <span class="text-base font-black text-gray-700 uppercase tracking-wider">Settings</span>
+                        <button onclick="toggleDrawer(null)" class="w-8 h-8 rounded-full border-[3px] border-gray-300 bg-gray-100 text-xs font-black text-gray-500 hover:text-gray-700 cursor-pointer">✕</button>
+                    </div>
+                    <div class="flex gap-2">${tabsHtml}</div>
+                    ${bodyHtml}
                 </div>
-                <div class="flex gap-1.5">${audioHtml}</div>
-                <div class="px-3 py-2 rounded-xl border-[3px] border-gray-200 bg-gray-50 flex flex-col gap-1">
-                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Patch Notices</span>
-                    <span class="text-[11px] font-black text-gray-600">• Clover Bloom + Caravan event live</span>
-                </div>
-                <button onclick="flashArea(this)" class="w-full py-1.5 rounded-xl border-[3px] border-gray-400 bg-white text-gray-600 font-black text-[10px] uppercase tracking-wider hover:bg-gray-50 cursor-pointer">Send Feedback</button>
             `;
         }
 
         function cycleBulletinEvent() {
             bulletinEventIdx = (bulletinEventIdx + 1) % HUD_DATA.bulletinEvents.length;
-            document.getElementById('bulletinEventLabel').textContent = `${HUD_DATA.bulletinEvents[bulletinEventIdx].label} ↻`;
+            const ev = HUD_DATA.bulletinEvents[bulletinEventIdx];
+            document.getElementById('bulletinEventLabel').textContent = ev.label;
+            document.getElementById('bulletinEventTimer').textContent = ev.timer;
         }
 
         function renderAreaActions() {
@@ -1413,9 +1561,9 @@
         const resizeObserver = new ResizeObserver(() => { resizeUI(); });
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderProfileDrawer();
+            renderProfileModal();
             renderLeaderboardDrawer();
-            renderSettingsDrawer();
+            renderSettingsModal();
             renderAreaActions();
             renderOverlaysPage();
 
