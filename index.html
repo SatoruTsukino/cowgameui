@@ -295,6 +295,13 @@
             <span>Building GUI</span>
             <span class="px-2 py-0.5 rounded-full bg-gray-200 text-gray-600 text-[9px] font-black tracking-widest uppercase">WIP</span>
         </button>
+        <button id="tabBtnOverlays" onclick="switchPage('overlays')" class="flex items-center gap-2.5 px-6 py-2.5 rounded-full border-[4px] border-gray-400 bg-white text-gray-500 font-black text-xs tracking-wider uppercase shadow-sm transition-all hover:bg-gray-100 hover:text-gray-700">
+            <svg class="w-4 h-4 stroke-current stroke-2 fill-none" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="14" rx="3"/><path stroke-linecap="round" d="M7 20h10"/>
+            </svg>
+            <span>Overlays &amp; Modals</span>
+            <span class="px-2 py-0.5 rounded-full bg-gray-200 text-gray-600 text-[9px] font-black tracking-widest uppercase">5</span>
+        </button>
     </div>
 
     <!-- ================= CONTROLS ================= -->
@@ -437,7 +444,7 @@
             <!-- 1. TOP-LEFT: Vitals & Quests (Safe below Unibar) -->
             <div data-rbx="TopLeft" id="topLeftVitals" class="absolute top-8 left-8 flex items-start gap-3 pointer-events-auto shrink-0 z-20 hud-spring">
                 <!-- Cow Profile -->
-                <div data-rbx="TopLeft/Profile" class="relative w-[88px] h-[88px] rounded-[26px] border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-md ui-element hover:scale-105 transition-transform cursor-pointer shrink-0">
+                <div data-rbx="TopLeft/Profile" onclick="toggleDrawer('profileDrawer')" class="relative w-[88px] h-[88px] rounded-[26px] border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-md ui-element hover:scale-105 transition-transform cursor-pointer shrink-0" title="Profile, Pets &amp; Stamps">
                     <span class="text-gray-500 font-black text-base tracking-widest">COW</span>
                     
                     <div data-rbx="TopLeft/Profile/HerdBadge" id="profileHerdBadge" class="hidden absolute -top-3 -right-3 px-3 py-1 bg-gray-600 text-white rounded-full border-[4px] border-white shadow-sm">
@@ -470,7 +477,13 @@
             </div>
 
             <!-- 3. TOP-RIGHT: Economy & Settings / Menu (Elevated to top-4) -->
-            <div data-rbx="TopRight" id="topRightHud" class="absolute top-4 right-8 flex items-start gap-4 pointer-events-auto shrink-0 z-20 hud-spring">
+            <div data-rbx="TopRight" id="topRightHud" class="absolute top-4 right-8 flex items-start gap-3 pointer-events-auto shrink-0 z-20 hud-spring">
+                <!-- Option A: Rank Pill beside Calories -->
+                <button id="rankBtn" data-verify-skip onclick="toggleDrawer('leaderboardDrawer')" class="h-14 px-4 rounded-[1.5rem] border-[6px] border-gray-400 bg-white flex items-center gap-2 shadow-sm ui-element hover:scale-105 active:scale-95 transition-transform cursor-pointer" title="Rank &amp; Leaderboard">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gray-500"></span>
+                    <span class="text-gray-600 font-black tracking-wider text-xs uppercase">#3 · 1.2k ▾</span>
+                </button>
+
                 <div data-rbx="TopRight/Economy" class="flex flex-col items-center">
                     <div data-rbx="TopRight/Economy/Calories" class="h-14 px-5 rounded-[1.5rem] border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm relative z-10 ui-element hover:scale-105 transition-transform cursor-pointer">
                         <span class="text-gray-500 font-black tracking-widest text-xs uppercase">Calories: 1,500</span>
@@ -482,14 +495,14 @@
 
                 <!-- Standard Mode: Persistent Cowbell Settings -->
                 <div id="topRightStandard" class="flex items-start gap-3 pt-1">
-                    <div data-rbx="TopRight/Settings" class="w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer relative" title="Settings">
+                    <div data-rbx="TopRight/Settings" onclick="toggleDrawer('settingsDrawer')" class="w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer relative" title="Settings, Audio &amp; Notices">
                         <span class="text-gray-500 font-black text-[9px] tracking-widest uppercase mt-2">SET</span>
                         <div class="absolute -top-2 w-4 h-3 border-[4px] border-gray-400 rounded-t-full bg-transparent"></div>
                     </div>
                 </div>
 
                 <!-- Compact Mode: Persistent Cowbell Menu -->
-                <div data-rbx="TopRight/More" id="topRightCompact" class="hidden w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer pt-1 relative" title="Menu (Settings, Herd, Trade)">
+                <div data-rbx="TopRight/More" id="topRightCompact" onclick="toggleDrawer('settingsDrawer')" class="hidden w-14 h-14 shape-cowbell border-[6px] border-gray-400 bg-white flex flex-col items-center justify-center shadow-sm ui-element hover:scale-110 cursor-pointer pt-1 relative" title="Menu (Settings, Herd, Trade)">
                     <span class="text-gray-500 font-black text-[9px] tracking-widest uppercase mt-2">MENU</span>
                     <div class="absolute -top-2 w-4 h-3 border-[4px] border-gray-400 rounded-t-full bg-transparent"></div>
                 </div>
@@ -526,9 +539,14 @@
                         </div>
                     </div>
 
-                    <div data-rbx="Bulletin/Full/Boost" id="bulletinBoostCard" class="-mt-1.5 px-4 py-1 rounded-b-2xl rounded-t-lg border-4 border-gray-500 bg-gray-100 shadow-md flex items-center justify-center gap-2 self-center">
-                        <span class="w-2 h-2 rounded-full bg-gray-500"></span>
-                        <span class="text-[10px] font-black text-gray-600 tracking-widest uppercase">2x Calories • 01:30</span>
+                    <div class="flex items-center justify-center gap-2 -mt-1.5 self-center">
+                        <div data-rbx="Bulletin/Full/Boost" id="bulletinBoostCard" class="px-4 py-1 rounded-b-2xl rounded-t-lg border-4 border-gray-500 bg-gray-100 shadow-md flex items-center justify-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-gray-500"></span>
+                            <span class="text-[10px] font-black text-gray-600 tracking-widest uppercase">2x Calories • 01:30</span>
+                        </div>
+                        <button id="bulletinEventChip" data-verify-skip onclick="cycleBulletinEvent()" class="px-3.5 py-1 rounded-b-2xl rounded-t-lg border-4 border-gray-400 bg-white shadow-md flex items-center justify-center gap-1.5 hover:bg-gray-50 active:scale-95 cursor-pointer transition-transform" title="Cycle Active World Event / Area Banner">
+                            <span id="bulletinEventLabel" class="text-[10px] font-black text-gray-600 tracking-wider uppercase">Caravan • 03:10 ↻</span>
+                        </button>
                     </div>
                 </div>
 
@@ -578,11 +596,19 @@
             </div>
 
             <!-- ================= BOTTOM-CENTER AREA ACTIONS ================= -->
-            <div data-rbx="AreaActions" class="absolute bottom-14 left-1/2 -translate-x-1/2 pointer-events-auto w-1/3 max-w-sm z-10">
-                <div class="flex flex-col items-center justify-center py-3 px-5 rounded-3xl border-[6px] border-dashed border-gray-400 bg-white/80 backdrop-blur-sm shadow-sm ui-element hover:scale-105 cursor-pointer">
-                    <span class="text-gray-500 font-black text-sm tracking-widest uppercase">Area Actions (WIP)</span>
+            <div data-rbx="AreaActions" class="absolute bottom-8 left-1/2 -translate-x-1/2 pointer-events-auto z-10 flex flex-col items-center gap-1.5">
+                <div id="areaActionsBar" data-verify-skip class="flex items-center gap-2 px-3 py-2 rounded-[1.75rem] border-[5px] border-gray-400 bg-white/95 shadow-lg">
+                    <button onclick="cycleAreaMode()" class="px-3 py-1.5 rounded-xl border-[3px] border-gray-300 bg-gray-100 text-gray-600 font-black text-[10px] tracking-wider uppercase hover:bg-gray-200 active:scale-95 cursor-pointer transition-transform" title="Cycle Contextual Zone">
+                        <span id="areaModeLabel">Zone: Pasture ↻</span>
+                    </button>
+                    <div id="areaActionButtons" class="flex items-center gap-2"></div>
                 </div>
             </div>
+
+            <!-- ================= HUD DRAWERS (Consolidated Parity) ================= -->
+            <div id="profileDrawer" data-verify-skip class="hidden absolute top-36 left-8 w-80 rounded-[2rem] border-[6px] border-gray-500 bg-white p-4 shadow-xl pointer-events-auto z-30 flex flex-col gap-3"></div>
+            <div id="leaderboardDrawer" data-verify-skip class="hidden absolute top-20 right-8 w-72 rounded-[2rem] border-[6px] border-gray-500 bg-white p-4 shadow-xl pointer-events-auto z-30 flex flex-col gap-2.5"></div>
+            <div id="settingsDrawer" data-verify-skip class="hidden absolute top-20 right-8 w-80 rounded-[2rem] border-[6px] border-gray-500 bg-white p-4 shadow-xl pointer-events-auto z-30 flex flex-col gap-3"></div>
 
             </div> <!-- /pagePasture -->
 
@@ -732,6 +758,13 @@
 
             </div> <!-- /pageBuilding -->
 
+            <!-- ================= PAGE 3: UNIFIED OVERLAYS & MODALS (Normally Uncallable UIs) ================= -->
+            <div id="pageOverlays" data-verify-skip class="hidden w-full h-full relative pointer-events-none flex flex-col items-center justify-between py-6 px-8">
+                <div id="overlaySwitcherBar" class="flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full border-[5px] border-gray-400 bg-white shadow-md pointer-events-auto z-20"></div>
+                <div id="overlayStage" class="flex-1 w-full flex items-center justify-center pointer-events-auto z-20 px-4"></div>
+                <div class="text-[10px] font-black text-gray-400 tracking-widest uppercase">Unified Shared Overlays • Edit HUD_DATA.overlays in index.html</div>
+            </div> <!-- /pageOverlays -->
+
             <!-- ================= GLOBAL MOBILE SAFE ZONES (Shared across Pasture & Building) ================= -->
             <div id="safeZoneLeft" class="hidden absolute bottom-8 left-8 w-48 h-48 rounded-full border-[4px] border-dashed border-gray-400/50 bg-gray-300/20 flex flex-col items-center justify-center pointer-events-none z-30">
                 <div class="w-20 h-20 rounded-full border-[5px] border-gray-400 bg-white/70 flex items-center justify-center shadow-inner">
@@ -813,7 +846,119 @@
         const TOKENS = {"palette":{"order":["Mono","Meadow","Sunrise","Lavender","Sky"],"presets":{"Mono":{"Card":"#ffffff","Screen":"#f3f4f6","Subtle":"#eceef1","Fill":"#bdc3cb","Border":"#6b7280","Accent":"#47505d","Text":"#47505d","Danger":"#be123c"},"Meadow":{"Card":"#f7fdf9","Screen":"#ecfdf5","Subtle":"#dcfce7","Fill":"#86efac","Border":"#159f48","Accent":"#15803d","Text":"#166534","Danger":"#be123c"},"Sunrise":{"Card":"#fffdf5","Screen":"#fef3c7","Subtle":"#fef3c7","Fill":"#fcde67","Border":"#c76b06","Accent":"#af5109","Text":"#78350f","Danger":"#be123c"},"Lavender":{"Card":"#faf5ff","Screen":"#f3e8ff","Subtle":"#f3e8ff","Fill":"#dcbcff","Border":"#a855f7","Accent":"#9333ea","Text":"#581c87","Danger":"#be123c"},"Sky":{"Card":"#f0f9ff","Screen":"#e0f2fe","Subtle":"#e0f2fe","Fill":"#97d9fc","Border":"#0284c7","Accent":"#0369a1","Text":"#075985","Danger":"#be123c"}}},"scale":{"ReferenceHeight":720,"MinScale":0.6,"TouchMinScale":0.75,"MaxScale":4},"deck":{"Budget":0.35,"TrayBorder":5},"vitals":{"Min":160,"Max":208,"NarrowWidth":960,"WideWidth":1280,"ShortHeight":520},"sizes":{"SidebarWidth":[64,72],"BackpackHeight":[72,80],"HerdSquare":[48,54],"Satellite":[56,68],"Tool":[56,64],"SidebarOffset":[136,112],"SidebarGap":[16,8]}};
         // tokens:js:end
 
+        // ================= DECLARATIVE PARITY DATA (Edit here to iterate quickly) =================
+        const HUD_DATA = {
+            pages: {
+                pasture: { pageId: 'pagePasture', tabId: 'tabBtnPasture', actionArc: true },
+                building: { pageId: 'pageBuilding', tabId: 'tabBtnBuilding', actionArc: false },
+                overlays: { pageId: 'pageOverlays', tabId: 'tabBtnOverlays', actionArc: false },
+            },
+            leaderboard: [
+                { rank: 1, name: 'Daisy', score: '2,420', you: false },
+                { rank: 2, name: 'Barnaby', score: '1,890', you: false },
+                { rank: 3, name: 'You (LinkMMMM)', score: '1,240', you: true },
+                { rank: 4, name: 'Clover', score: '980', you: false },
+            ],
+            profileTabs: {
+                profile: { label: 'Profile', title: 'Cow Identity', items: ['Name: Moo-cha', 'Coat: Classic Holstein', 'Rebirth: Tier 2 (+15% Cal)'] },
+                pets: { label: 'Pets (2/3)', title: 'Equipped Pet Slots', items: ['Slot 1: Barn Chick (+5% Speed)', 'Slot 2: Clover Bee (+10% Graze)', 'Slot 3: [Empty Slot]'] },
+                stamps: { label: 'Stamps', title: 'Daily Stamps & Unlocks', items: ['Day 4 / 7 Stamp Claimed', 'Unlocked: Golden Cowbell', 'Next: Pasture Lantern'] },
+            },
+            settingsAudio: [
+                { key: 'music', label: 'Music', on: true },
+                { key: 'sounds', label: 'Sounds', on: true },
+                { key: 'ambient', label: 'Ambient', on: false },
+            ],
+            bulletinEvents: [
+                { label: 'Caravan • 03:10' },
+                { label: 'Moof Voyage • 01:45' },
+                { label: 'Raft Host • Ready' },
+                { label: 'Pasture Entry • Open' },
+                { label: 'Build Zone • Active' },
+            ],
+            areaModes: [
+                {
+                    name: 'Pasture',
+                    actions: [
+                        { label: 'Graze', action: 'flashArea(this)' },
+                        { label: 'Bunny Hop', action: 'flashArea(this)' },
+                        { label: 'Enter Build', action: "switchPage('building')" },
+                    ],
+                },
+                {
+                    name: 'Mystery & Toys',
+                    actions: [
+                        { label: 'Inspect Clue', action: "openOverlayPage('quest')" },
+                        { label: 'Use Toy', action: 'flashArea(this)' },
+                        { label: 'Yodel', action: 'flashArea(this)' },
+                    ],
+                },
+                {
+                    name: 'Fishing & Raft',
+                    actions: [
+                        { label: 'Cast Line', action: 'flashArea(this)' },
+                        { label: 'Board Raft', action: 'flashArea(this)' },
+                        { label: 'Return Surface', action: 'flashArea(this)' },
+                    ],
+                },
+                {
+                    name: 'Hide & Seek',
+                    actions: [
+                        { label: 'Safe Controls', action: 'flashArea(this)' },
+                        { label: 'Catapult', action: 'flashArea(this)' },
+                    ],
+                },
+            ],
+            overlays: {
+                quest: {
+                    tab: 'Quest & Mystery',
+                    badge: 'QuestModal + PastureMystery',
+                    title: 'Clover Meadow Mystery',
+                    body: 'Follow the trail near the old watermill to uncover 3 lost hay tokens.',
+                    meta: ['Progress: 2 / 3', 'Reward: 450 Calories + Stamp'],
+                    actions: ['Track Clue', 'Close'],
+                },
+                dialogue: {
+                    tab: 'NPC Dialogue',
+                    badge: 'NPCDialogue + MountainsideStory',
+                    title: 'Farmer Giles',
+                    body: '"Mornin\', little cow! The caravan arrives before sundown—stock up on clover while it\'s fresh."',
+                    meta: ['Speaker: NPC #4', 'Story Chapter 2'],
+                    actions: ['Ask About Caravan', 'Goodbye'],
+                },
+                rewards: {
+                    tab: 'Toast / Rewards',
+                    badge: 'Notification + Results + RewardBox',
+                    title: 'Reward Box Unlocked!',
+                    body: 'Caught Giant Clover Carp (4.2 kg) • Placed #2 in Fishing Round.',
+                    meta: ['+320 Calories', '+1 Barn Token'],
+                    actions: ['Claim Reward', 'Share'],
+                },
+                onboarding: {
+                    tab: 'Onboarding',
+                    badge: 'TutorialLayer + WorldPrompt',
+                    title: 'Welcome to the Pasture',
+                    body: 'Walk onto glowing clover patches to Graze, or tap Enter Build inside Construction Zones.',
+                    meta: ['Step 2 of 4', 'World Prompt Active'],
+                    actions: ['Got It', 'Skip Tutorial'],
+                },
+                safety: {
+                    tab: 'System Safety',
+                    badge: 'CowVoteKick + CowBotCheckUI',
+                    title: 'Quick Herd Check',
+                    body: 'Tap the matching cowbell icon below to confirm you are grazing live.',
+                    meta: ['System-Triggered Only', 'Timeout: 25s'],
+                    actions: ['Confirm Cowbell', 'Report Issue'],
+                },
+            },
+        };
+
         let activePage = 'pasture';
+        let openDrawerId = null;
+        let activeProfileTab = 'profile';
+        let bulletinEventIdx = 0;
+        let areaModeIdx = 0;
+        let activeOverlayKey = 'quest';
         let isCompact = false;
         let isBulletinVisible = true;
         let areSafeZonesVisible = false;
@@ -822,27 +967,136 @@
         let isEmoteRadialOpen = false;
 
         function switchPage(pageId) {
-            activePage = pageId;
-            requestAnimationFrame(resizeUI); // fits text and picks the catalog deck density for the new page
-            setActionArcVisible(pageId !== 'building');
-            const pagePasture = document.getElementById('pagePasture');
-            const pageBuilding = document.getElementById('pageBuilding');
-            const tabPasture = document.getElementById('tabBtnPasture');
-            const tabBuilding = document.getElementById('tabBtnBuilding');
+            const cfg = HUD_DATA.pages[pageId] || HUD_DATA.pages.pasture;
+            activePage = pageId in HUD_DATA.pages ? pageId : 'pasture';
+            requestAnimationFrame(resizeUI);
+            setActionArcVisible(cfg.actionArc);
 
-            if (pageId === 'building') {
-                pagePasture.classList.add('hidden');
-                pageBuilding.classList.remove('hidden');
+            const activeCls = "flex items-center gap-2.5 px-6 py-2.5 rounded-full border-[4px] border-gray-600 bg-gray-600 text-white font-black text-xs tracking-wider uppercase shadow-sm transition-all hover:opacity-95";
+            const idleCls = "flex items-center gap-2.5 px-6 py-2.5 rounded-full border-[4px] border-gray-400 bg-white text-gray-500 font-black text-xs tracking-wider uppercase shadow-sm transition-all hover:bg-gray-100 hover:text-gray-700";
 
-                tabBuilding.className = "flex items-center gap-2.5 px-6 py-2.5 rounded-full border-[4px] border-gray-600 bg-gray-600 text-white font-black text-xs tracking-wider uppercase shadow-sm transition-all hover:opacity-95";
-                tabPasture.className = "flex items-center gap-2.5 px-6 py-2.5 rounded-full border-[4px] border-gray-400 bg-white text-gray-500 font-black text-xs tracking-wider uppercase shadow-sm transition-all hover:bg-gray-100 hover:text-gray-700";
-            } else {
-                pageBuilding.classList.add('hidden');
-                pagePasture.classList.remove('hidden');
+            Object.entries(HUD_DATA.pages).forEach(([key, p]) => {
+                const isOn = key === activePage;
+                document.getElementById(p.pageId).classList.toggle('hidden', !isOn);
+                document.getElementById(p.tabId).className = isOn ? activeCls : idleCls;
+            });
+        }
 
-                tabPasture.className = "flex items-center gap-2.5 px-6 py-2.5 rounded-full border-[4px] border-gray-600 bg-gray-600 text-white font-black text-xs tracking-wider uppercase shadow-sm transition-all hover:opacity-95";
-                tabBuilding.className = "flex items-center gap-2.5 px-6 py-2.5 rounded-full border-[4px] border-gray-400 bg-white text-gray-500 font-black text-xs tracking-wider uppercase shadow-sm transition-all hover:bg-gray-100 hover:text-gray-700";
-            }
+        function toggleDrawer(id) {
+            const all = ['profileDrawer', 'leaderboardDrawer', 'settingsDrawer'];
+            openDrawerId = openDrawerId === id ? null : id;
+            all.forEach(d => document.getElementById(d).classList.toggle('hidden', d !== openDrawerId));
+        }
+
+        function renderProfileDrawer() {
+            const el = document.getElementById('profileDrawer');
+            const tab = HUD_DATA.profileTabs[activeProfileTab];
+            const tabsHtml = Object.entries(HUD_DATA.profileTabs).map(([k, t]) =>
+                `<button onclick="activeProfileTab='${k}';renderProfileDrawer()" class="px-2.5 py-1 rounded-xl border-[3px] ${k === activeProfileTab ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-300 bg-gray-100 text-gray-600'} font-black text-[10px] uppercase cursor-pointer">${t.label}</button>`
+            ).join('');
+            el.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-gray-600 uppercase tracking-wider">${tab.title}</span>
+                    <button onclick="toggleDrawer(null)" class="text-xs font-black text-gray-400 hover:text-gray-600 cursor-pointer">✕</button>
+                </div>
+                <div class="flex gap-1.5">${tabsHtml}</div>
+                <div class="flex flex-col gap-1.5">${tab.items.map(i => `<div class="px-3 py-1.5 rounded-xl border-[3px] border-gray-200 bg-gray-50 text-[11px] font-black text-gray-600">${i}</div>`).join('')}</div>
+            `;
+        }
+
+        function renderLeaderboardDrawer() {
+            const el = document.getElementById('leaderboardDrawer');
+            el.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-gray-600 uppercase tracking-wider">Pasture Rank</span>
+                    <button onclick="toggleDrawer(null)" class="text-xs font-black text-gray-400 hover:text-gray-600 cursor-pointer">✕</button>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    ${HUD_DATA.leaderboard.map(r => `
+                        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl border-[3px] ${r.you ? 'border-gray-500 bg-gray-100' : 'border-gray-200 bg-gray-50'} text-[11px] font-black text-gray-600">
+                            <span>#${r.rank} ${r.name}</span><span>${r.score}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderSettingsDrawer() {
+            const el = document.getElementById('settingsDrawer');
+            const audioHtml = HUD_DATA.settingsAudio.map((a, i) => `
+                <button onclick="HUD_DATA.settingsAudio[${i}].on=!HUD_DATA.settingsAudio[${i}].on;renderSettingsDrawer()" class="flex-1 py-1.5 rounded-xl border-[3px] ${a.on ? 'border-gray-500 bg-white text-gray-700' : 'border-gray-300 bg-gray-200 text-gray-400'} font-black text-[10px] uppercase cursor-pointer">
+                    ${a.label}: ${a.on ? 'ON' : 'MUTE'}
+                </button>
+            `).join('');
+            el.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-gray-600 uppercase tracking-wider">Settings &amp; Notices</span>
+                    <button onclick="toggleDrawer(null)" class="text-xs font-black text-gray-400 hover:text-gray-600 cursor-pointer">✕</button>
+                </div>
+                <div class="flex gap-1.5">${audioHtml}</div>
+                <div class="px-3 py-2 rounded-xl border-[3px] border-gray-200 bg-gray-50 flex flex-col gap-1">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-wider">Patch Notices</span>
+                    <span class="text-[11px] font-black text-gray-600">• Clover Bloom + Caravan event live</span>
+                </div>
+                <button onclick="flashArea(this)" class="w-full py-1.5 rounded-xl border-[3px] border-gray-400 bg-white text-gray-600 font-black text-[10px] uppercase tracking-wider hover:bg-gray-50 cursor-pointer">Send Feedback</button>
+            `;
+        }
+
+        function cycleBulletinEvent() {
+            bulletinEventIdx = (bulletinEventIdx + 1) % HUD_DATA.bulletinEvents.length;
+            document.getElementById('bulletinEventLabel').textContent = `${HUD_DATA.bulletinEvents[bulletinEventIdx].label} ↻`;
+        }
+
+        function renderAreaActions() {
+            const mode = HUD_DATA.areaModes[areaModeIdx];
+            document.getElementById('areaModeLabel').textContent = `Zone: ${mode.name} ↻`;
+            document.getElementById('areaActionButtons').innerHTML = mode.actions.map(a =>
+                `<button onclick="${a.action}" class="px-3.5 py-1.5 rounded-xl border-[3px] border-gray-400 bg-white text-gray-600 font-black text-[11px] tracking-wider uppercase hover:bg-gray-100 active:scale-95 cursor-pointer transition-transform">${a.label}</button>`
+            ).join('');
+        }
+
+        function cycleAreaMode() {
+            areaModeIdx = (areaModeIdx + 1) % HUD_DATA.areaModes.length;
+            renderAreaActions();
+        }
+
+        function flashArea(btn) {
+            btn.classList.add('bg-gray-200');
+            setTimeout(() => btn.classList.remove('bg-gray-200'), 180);
+        }
+
+        function openOverlayPage(key) {
+            activeOverlayKey = key;
+            renderOverlaysPage();
+            switchPage('overlays');
+        }
+
+        function renderOverlaysPage() {
+            const bar = document.getElementById('overlaySwitcherBar');
+            const stage = document.getElementById('overlayStage');
+            bar.innerHTML = Object.entries(HUD_DATA.overlays).map(([k, o]) =>
+                `<button onclick="activeOverlayKey='${k}';renderOverlaysPage()" class="px-4 py-1.5 rounded-full border-[3px] ${k === activeOverlayKey ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-300 bg-gray-100 text-gray-600'} font-black text-[10px] tracking-wider uppercase cursor-pointer transition-colors">${o.tab}</button>`
+            ).join('');
+
+            const o = HUD_DATA.overlays[activeOverlayKey];
+            stage.innerHTML = `
+                <div class="w-full max-w-lg rounded-[2.25rem] border-[6px] border-gray-500 bg-white p-6 shadow-xl flex flex-col gap-4 ui-element">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-gray-100 border-[3px] border-gray-300 text-[9px] font-black text-gray-500 tracking-widest uppercase">${o.badge}</span>
+                        <button onclick="switchPage('pasture')" class="text-xs font-black text-gray-400 hover:text-gray-600 cursor-pointer">✕</button>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <h3 class="text-lg font-black text-gray-700 tracking-wide uppercase">${o.title}</h3>
+                        <p class="text-xs font-bold text-gray-500 leading-relaxed">${o.body}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${o.meta.map(m => `<span class="px-3 py-1 rounded-xl bg-gray-100 border-[3px] border-gray-200 text-[10px] font-black text-gray-600 uppercase">${m}</span>`).join('')}
+                    </div>
+                    <div class="flex items-center justify-end gap-2.5 pt-1">
+                        ${o.actions.map((act, idx) => `<button onclick="flashArea(this)" class="px-5 py-2 rounded-2xl border-[4px] ${idx === 0 ? 'border-gray-600 bg-gray-600 text-white' : 'border-gray-400 bg-white text-gray-600'} font-black text-xs tracking-wider uppercase cursor-pointer hover:opacity-90">${act}</button>`).join('')}
+                    </div>
+                </div>
+            `;
         }
 
         // Quick emotes take over the Moo / Sprint / Kick slots (one thumb-step from Emote); Emote reads BACK.
@@ -1159,12 +1413,20 @@
         const resizeObserver = new ResizeObserver(() => { resizeUI(); });
 
         document.addEventListener('DOMContentLoaded', () => {
+            renderProfileDrawer();
+            renderLeaderboardDrawer();
+            renderSettingsDrawer();
+            renderAreaActions();
+            renderOverlaysPage();
+
             const screen = document.querySelector('.game-screen');
             resizeObserver.observe(screen);
             resizeUI();
 
             const params = new URLSearchParams(window.location.search);
+            if (params.get('overlay')) openOverlayPage(params.get('overlay'));
             if (params.get('page')) switchPage(params.get('page'));
+            if (params.get('drawer')) toggleDrawer(`${params.get('drawer')}Drawer`);
             if (params.get('safezones') === '1') toggleSafeZones();
             if (params.get('coregui') === '1') toggleCoreGui();
             if (params.get('compact') === '1') toggleCompactMode();
